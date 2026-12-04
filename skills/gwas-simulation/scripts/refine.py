@@ -115,7 +115,9 @@ def diagnostics(g, status, cov, reduced, seeds):
 
 def align(folder, filename, fam):
     frame = pd.read_csv(folder / filename, sep="\t", dtype={"FID": str, "IID": str})
-    indexed = frame.set_index(["FID", "IID"], verify_integrity=True)
+    indexed = frame.set_index(["FID", "IID"])
+    if not indexed.index.is_unique:
+        raise ValueError(f"Duplicate FID/IID keys in {filename}")
     keys = pd.MultiIndex.from_frame(fam[["FID", "IID"]])
     if len(indexed) != len(keys):
         raise ValueError(f"Sample count mismatch in {filename}")
@@ -203,7 +205,7 @@ def scan(folder, out, cluster):
     pd.concat(evaluations).to_csv(out / "binary_calibration.tsv", sep="\t", index=False, na_rep="NA")
     levels = np.unique(membership)
     nvar = len(bed.bim)
-    meta = {"n_called": np.empty(nvar, np.int16), "A1_frequency": np.empty(nvar)}
+    meta = {"n_called": np.empty(nvar, np.int32), "A1_frequency": np.empty(nvar)}
     for group in levels:
         meta[f"hwe_pc_cluster_{group}"] = np.full(nvar, np.nan)
     assoc = {name: {key: np.full(nvar, np.nan) for key in ("beta", "se", "p", "mac")}

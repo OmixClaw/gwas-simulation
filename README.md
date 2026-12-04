@@ -1,6 +1,6 @@
 # GWAS Simulation
 
-A local-first Agent Skill for simulating phenotypes from PLINK genotypes and benchmarking a GWAS workflow against known causal effects. Run it from the terminal or ask Claude Code to use `gwas-simulation`. The repository includes the agent instructions, Python scripts, automated tests, and a generated demo. It follows the documentation structure described in [ClawBio’s skill-building tutorial](https://docs.clawbio.ai/tutorials/build-a-skill/).
+A local-first Agent Skill for simulating phenotypes from PLINK genotypes and benchmarking a GWAS workflow against known causal effects. Run it from the terminal or ask Claude Code to use `gwas-simulation`. The repository includes the agent instructions, Python scripts, automated tests, and a script that generates a synthetic demo. It follows the documentation structure described in [ClawBio’s skill-building tutorial](https://docs.clawbio.ai/tutorials/build-a-skill/).
 
 ## Quickstart with synthetic data
 
