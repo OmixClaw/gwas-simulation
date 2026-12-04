@@ -53,3 +53,7 @@ Open this repository as a Claude Code project and ask:
 > Use the gwas-simulation skill to run the synthetic demo, validate the two cohort GWAS runs, and summarize what the benchmark shows about power and calibration.
 
 The source files live in the visible `skills/gwas-simulation/` folder. The project’s Claude Code path links to that folder. To install into another project, copy `skills/gwas-simulation/` into its `.claude/skills/` directory. See the [skill instructions](skills/gwas-simulation/SKILL.md) and [methods and file contracts](skills/gwas-simulation/references/methods.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).
