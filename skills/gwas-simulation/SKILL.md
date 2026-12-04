@@ -62,6 +62,15 @@ metadata:
       description: Generates 144 wholly synthetic participants and 3,200 SNPs (two simulated ancestries) under --output/demo_input
   endpoints:
     cli: python skills/gwas-simulation/gwas_simulation.py --input {input_file} --output {output_dir}
+  runtime:
+    alias: gwas-sim
+    description: "GWAS simulation: synthetic phenotypes from PLINK genotypes, truth-blind GWAS and audit"
+    demo_args:
+    - --demo
+    allowed_extra_flags:
+    - --config
+    - --seed
+    accepts_genotypes: false
   openclaw:
     requires:
       bins:
@@ -169,7 +178,7 @@ python skills/gwas-simulation/gwas_simulation.py \
 # Demo mode (synthetic data, no user files needed)
 python skills/gwas-simulation/gwas_simulation.py --demo --output /tmp/gwas_sim_demo
 
-# Via ClawBio runner (after registration in clawbio/cli.py)
+# Via ClawBio runner
 python clawbio.py run gwas-sim --input <genotypes.bed> --output <dir>
 python clawbio.py run gwas-sim --demo
 ```
