@@ -1,0 +1,12 @@
+/.venv/
+/data/
+/results/
+__pycache__/
+*.py[cod]
+.DS_Store
+*.bed
+*.bim
+*.fam
+*.pgen
+*.pvar
+*.psam
