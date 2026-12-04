@@ -36,7 +36,7 @@ The two cohorts share ascertainment conditions, genotyping source and a PCA basi
 If you have a separate checkout of the compatible GWAS harmonizer scripts, you can test it after validating the core simulation with a same-sample synthetic reference panel. For the supplied HapMap Phase 3 release 3, use hg18 and keep all coordinates in the original BIM coordinate system. This is a matched-panel software check. It does not establish external reference transferability. See the [NCI HapMap release description](https://dceg.cancer.gov/fellowship-training/training-resources-for-fellows-and-staff/genetic-genomic-tools.pdf#page=16).
 
 ```sh
-python3 skills/gwas-simulation/scripts/benchmark_harmonizer.py \
+python3 skills/gwas-simulation/scripts/gwas_sim_benchmark_harmonizer.py \
   --simulation results/simulation --harmonizer-scripts /path/to/gwas-harmonizer/scripts \
   --out results/simulation/benchmark/harmonizer --build hg18
 ```
@@ -49,9 +49,9 @@ Run the standalone, truth-blind cohort association stage and then the separate s
 
 ```sh
 skill=skills/gwas-simulation
-OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 "$skill/scripts/refine.py" \
+OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 "$skill/scripts/gwas_sim_refine.py" \
   --simulation results/simulation --out results/full_gwas
-python3 "$skill/scripts/validate_full.py" \
+python3 "$skill/scripts/gwas_sim_validate_full.py" \
   --simulation results/simulation --full-gwas results/full_gwas
 ```
 

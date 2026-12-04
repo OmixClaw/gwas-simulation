@@ -13,9 +13,9 @@ from scipy.optimize import minimize
 from scipy.special import expit, gammaln, logsumexp
 from scipy.stats import chi2, norm
 
-from association import basis, linear, logistic_score, summary_qc
-from genotypes import Bed, chunks, frequency, impute
-from models import PCS, design
+from gwas_sim_association import basis, linear, logistic_score, summary_qc
+from gwas_sim_genotypes import Bed, chunks, frequency, impute
+from gwas_sim_models import PCS, design
 
 ALPHA = 5e-8
 BINARY_MODELS = {

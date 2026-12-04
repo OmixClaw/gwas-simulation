@@ -1,6 +1,6 @@
 # GWAS Simulation
 
-A local-first Agent Skill for simulating phenotypes from PLINK genotypes and benchmarking a GWAS workflow against known causal effects. Run it from the terminal or ask Claude Code to use `gwas-simulation`. The repository includes the agent instructions, Python scripts, automated tests, and a script that generates a synthetic demo. It follows the documentation structure described in [ClawBio’s skill-building tutorial](https://docs.clawbio.ai/tutorials/build-a-skill/).
+A local-first Agent Skill for simulating phenotypes from PLINK genotypes and benchmarking a GWAS workflow against known causal effects. Run it from the terminal or ask Claude Code to use `gwas-simulation`. The repository includes the agent instructions, Python scripts, automated tests, and a script that generates a synthetic demo. The skill follows the [ClawBio](https://github.com/ClawBio/ClawBio) skill template: `SKILL.md` with OpenClaw metadata, one entry point with `--input`, `--output` and `--demo`, `report.md`, `result.json` and a reproducibility bundle.
 
 ## Quickstart with synthetic data
 
@@ -10,34 +10,32 @@ From the repository root, use Python 3.11 or newer and a POSIX shell:
 skill=skills/gwas-simulation
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -r "$skill/requirements.txt"
-python -m unittest discover -s "$skill/tests"
+python -m pip install -r "$skill/requirements.txt" pytest hypothesis
+python -m pytest
 
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-python "$skill/scripts/demo_input.py" --out results/demo_input
-python "$skill/scripts/simulate.py" \
-  --bfile results/demo_input/demo --config results/demo_input/config.yaml \
-  --out results/demo_simulation
-python "$skill/scripts/refine.py" \
-  --simulation results/demo_simulation --out results/demo_gwas
-python "$skill/scripts/validate_full.py" \
-  --simulation results/demo_simulation --full-gwas results/demo_gwas
+python "$skill/gwas_simulation.py" --demo --output results/demo
 ```
 
-The demo generates artificial participants and genotypes locally. Use a fresh output directory each time. Open `results/demo_simulation/simulation_report.html` for the simulation benchmark and `results/demo_gwas/report.html` for the cohort GWAS plots.
+The demo generates 144 artificial participants and 3,200 SNPs locally and takes about 15 seconds. Read `results/demo/report.md`; plots are in `results/demo/figures/`.
 
 ## Run on your own data
 
-Supply a variant-major PLINK `.bed/.bim/.fam` triplet that you are authorized to use. Pass the shared prefix without an extension. Save a private copy of the default YAML and pass `--config` if you need to change model settings.
+Supply a variant-major PLINK `.bed/.bim/.fam` triplet that you are authorized to use. Pass the shared prefix or any one of the three files. Save a private copy of the default YAML and pass `--config` if you need to change model settings.
 
 ```bash
-mkdir -p results
-python "$skill/scripts/simulate.py" \
-  --bfile /path/to/genotypes --seed 41723 --out results/simulation
-python "$skill/scripts/refine.py" \
-  --simulation results/simulation --out results/full_gwas
-python "$skill/scripts/validate_full.py" \
-  --simulation results/simulation --full-gwas results/full_gwas
+python "$skill/gwas_simulation.py" --input /path/to/genotypes --output results/my_run
+python "$skill/gwas_simulation.py" --input /path/to/genotypes.bed --config my_config.yaml --seed 7 \
+  --output results/my_run_seed7
+```
+
+`--output` must be new, empty, or an earlier run of this skill, which is replaced. Each run writes `report.md`, `result.json`, `figures/`, `tables/`, the stage outputs in `simulation/` and `full_gwas/`, and a `reproducibility/` bundle. `bash results/my_run/reproducibility/commands.sh` replays the run, and `cd results/my_run && shasum -a 256 -c reproducibility/checksums.sha256` checks it.
+
+The three stages can also be run one at a time with the scripts in `skills/gwas-simulation/scripts/`:
+
+```bash
+python "$skill/scripts/gwas_sim_simulate.py" --bfile /path/to/genotypes --out results/simulation
+python "$skill/scripts/gwas_sim_refine.py" --simulation results/simulation --out results/full_gwas
+python "$skill/scripts/gwas_sim_validate_full.py" --simulation results/simulation --full-gwas results/full_gwas
 ```
 
 | Stage | Main artifacts |

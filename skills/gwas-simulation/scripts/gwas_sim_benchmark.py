@@ -3,8 +3,8 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2, nct, t
 
-from association import linear, logistic_score, summary_qc
-from models import design, simulate
+from gwas_sim_association import linear, logistic_score, summary_qc
+from gwas_sim_models import design, simulate
 
 
 def metric_mean(array):

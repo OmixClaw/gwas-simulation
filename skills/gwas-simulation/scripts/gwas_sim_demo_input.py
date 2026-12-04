@@ -7,8 +7,8 @@ import numpy as np
 import yaml
 from scipy.special import expit, logit
 
-from genotypes import MAGIC, encode
-from simulate import CONFIG
+from gwas_sim_genotypes import MAGIC, encode
+from gwas_sim_simulate import CONFIG
 
 
 def main():

@@ -15,10 +15,10 @@ from scipy.cluster.vq import kmeans2
 from scipy.stats import ks_2samp
 import yaml
 
-from benchmark import run
-from errors import inject, write_table
-from genotypes import Bed, chunks, eligible, frequency, impute, king, pca, prune, unrelated
-from models import PCS, covariates, simulate
+from gwas_sim_benchmark import run
+from gwas_sim_errors import inject, write_table
+from gwas_sim_genotypes import Bed, chunks, eligible, frequency, impute, king, pca, prune, unrelated
+from gwas_sim_models import PCS, covariates, simulate
 
 CONFIG = Path(__file__).resolve().parents[1] / "simulation_config.yaml"
 

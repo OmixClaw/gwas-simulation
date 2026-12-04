@@ -10,3 +10,5 @@ __pycache__/
 *.pgen
 *.pvar
 *.psam
+.pytest_cache/
+.hypothesis/

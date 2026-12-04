@@ -9,7 +9,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from genotypes import Bed, frequency
+from gwas_sim_genotypes import Bed, frequency
 
 
 def run(simulation, harmonizer, output, build):

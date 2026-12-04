@@ -5,7 +5,7 @@ from scipy.optimize import brentq
 from scipy.special import ndtr
 from scipy.stats import truncnorm
 
-from association import basis
+from gwas_sim_association import basis
 
 PCS = [f"PC{i}" for i in range(1, 11)]
 

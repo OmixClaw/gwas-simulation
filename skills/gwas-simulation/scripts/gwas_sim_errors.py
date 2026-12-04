@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 from scipy.stats import f, spearmanr
 
-from association import basis
-from genotypes import Bed, MAGIC, encode
-from models import PCS, design
+from gwas_sim_association import basis
+from gwas_sim_genotypes import Bed, MAGIC, encode
+from gwas_sim_models import PCS, design
 
 
 def write_table(frame, path):

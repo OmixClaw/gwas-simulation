@@ -6,8 +6,8 @@ import numpy as np
 from scipy.stats import norm
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from association import logistic_score
-from refine import RidgeScore, hwe_exact
+from gwas_sim_association import logistic_score
+from gwas_sim_refine import RidgeScore, hwe_exact
 
 
 class RefinementTests(unittest.TestCase):

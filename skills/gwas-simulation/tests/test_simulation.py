@@ -9,9 +9,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from association import linear, summary_qc
-from genotypes import Bed, MAGIC, encode, king
-from models import binary_phenotypes, covariates, effects, select_causal, simulate
+from gwas_sim_association import linear, summary_qc
+from gwas_sim_genotypes import Bed, MAGIC, encode, king
+from gwas_sim_models import binary_phenotypes, covariates, effects, select_causal, simulate
 
 
 class SimulationTests(unittest.TestCase):

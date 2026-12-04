@@ -8,11 +8,11 @@ import numpy as np
 import pandas as pd
 from scipy.stats import norm, t
 
-from association import basis
-from genotypes import Bed, impute
-from models import design
-from refine import ALPHA, align
-from simulate import hashes
+from gwas_sim_association import basis
+from gwas_sim_genotypes import Bed, impute
+from gwas_sim_models import design
+from gwas_sim_refine import ALPHA, align
+from gwas_sim_simulate import hashes
 
 
 def audit(simulation, results):
